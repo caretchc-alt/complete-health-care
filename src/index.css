@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { min-width: 320px; margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+button, a { -webkit-tap-highlight-color: transparent; }
+
+/* Subtle scroll reveals and image motion give the pages some life without
+   turning the content into a slideshow. */
+@keyframes page-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes soft-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes light-sweep {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+.page-enter { animation: page-arrive 480ms cubic-bezier(.2,.7,.2,1) both; }
+.scroll-reveal { opacity: 0; transform: translateY(22px); transition: opacity 650ms ease var(--reveal-delay, 0ms), transform 650ms cubic-bezier(.2,.7,.2,1) var(--reveal-delay, 0ms); }
+.scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
+.motion-float { animation: soft-float 6s ease-in-out infinite; }
+.hero-slide { opacity: 0; transition: opacity 900ms cubic-bezier(.22,.61,.36,1); object-fit: cover; background: #eaf2f8; }
+.hero-slide-active { opacity: 1; }
+.carousel-arrow { display: grid; width: 2.5rem; height: 2.5rem; place-items: center; border: 1px solid rgb(255 255 255 / 22%); border-radius: .75rem; background: rgb(255 255 255 / 9%); color: white; font-size: 1.5rem; line-height: 1; transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease; }
+.carousel-arrow:hover { transform: translateY(-1px); border-color: rgb(255 255 255 / 45%); background: rgb(255 255 255 / 18%); }
+.carousel-dot { width: .5rem; height: .5rem; align-self: center; border: 0; border-radius: 999px; background: rgb(255 255 255 / 42%); transition: width 220ms ease, background-color 220ms ease; }
+.carousel-dot-active { width: 1.75rem; border-radius: .3rem; background: #67e8f9; }
+.motion-sheen { background-size: 200% 100%; animation: light-sweep 8s ease-in-out infinite alternate; }
+main a, main button { transition-property: color, background-color, border-color, box-shadow, transform; transition-duration: 220ms; }
+main a:hover img:not([src$="tchc-mark.png"]), main button:hover img { transform: scale(1.035); }
+main section [class*="rounded-"]:is(a, button) { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+  .scroll-reveal { opacity: 1; transform: none; }
+}
+
+/* Legacy page templates use a separate theme that is not part of this project.
+   These defaults keep their existing copy readable within the new site shell. */
+.page-wrapper { color: #475569; line-height: 1.75; }
+.page-wrapper > header, .page-wrapper > footer, .page-wrapper .main-header,
+.page-wrapper .main-footer, .page-wrapper .mobile-menu, .page-wrapper .hidden-bar,
+.page-wrapper .sticky-header { display: none !important; }
+.page-wrapper .container, .page-wrapper .container-fluid { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+.page-wrapper .page-title, .page-wrapper .page-title-area { padding: 4.5rem 1.25rem; background: #f0fdfa; text-align: center; }
+.page-wrapper .page-title h1, .page-wrapper h1.title { margin: 0; color: #134e4a; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 750; line-height: 1.15; }
+.page-wrapper h2 { margin: 1.5rem 0 .8rem; color: #0f3d3a; font-size: clamp(1.5rem, 2.7vw, 2.2rem); font-weight: 700; line-height: 1.25; }
+.page-wrapper h3 { color: #134e4a; font-size: 1.25rem; font-weight: 700; }
+.page-wrapper p { margin: 0 0 1rem; color: #52616b; }
+.page-wrapper a { color: #0f766e; }
+.page-wrapper img { max-width: 100%; height: auto; border-radius: 1rem; }
+.page-wrapper section, .page-wrapper .about-section, .page-wrapper .services-section,
+.page-wrapper .service-details, .page-wrapper .contact-section { padding-block: 3rem; }
+.page-wrapper .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.5rem; }
+.page-wrapper .service-block, .page-wrapper .service-block-two, .page-wrapper .feature-block,
+.page-wrapper .testimonial-block, .page-wrapper .contact-info-block { padding: 1.5rem; border: 1px solid #e2e8f0; border-radius: 1.25rem; background: white; box-shadow: 0 12px 34px rgb(15 23 42 / 5%); }
+.page-wrapper .btn, .page-wrapper a.btn-style-one, .page-wrapper a.theme-btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .8rem 1.3rem; border-radius: 999px; background: #0f766e; color: white; font-weight: 700; text-decoration: none; }
+.page-wrapper ul { margin: 1rem 0; padding-left: 1.3rem; list-style: disc; }
+.page-wrapper li { margin-block: .35rem; }
+.page-wrapper input, .page-wrapper textarea, .page-wrapper select { width: 100%; border: 1px solid #cbd5e1; border-radius: .75rem; padding: .8rem 1rem; background: white; }
+.page-wrapper .faq-question { padding: 1rem 0; border-bottom: 1px solid #e2e8f0; }
+
+@media (max-width: 640px) {
+  .page-wrapper .container, .page-wrapper .container-fluid { width: min(100% - 2rem, 76rem); }
+  .page-wrapper .page-title, .page-wrapper .page-title-area { padding-block: 3rem; }
+}
